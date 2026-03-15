@@ -44,11 +44,10 @@ export class FakePaymentRepository {
     );
   }
 
-  // Inside your FakePaymentRepository class
   async findAllPayments() {
-    // Converts the Map values into an array
     return Array.from(this.payments.values());
   }
+
   clear() {
     this.customers.clear();
     this.payments.clear();

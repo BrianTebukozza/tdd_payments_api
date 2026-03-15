@@ -59,7 +59,6 @@ export class PaymentService {
     return await this.repo.savePayment(payment);
   }
 
-  // Fetches all payments recorded in the repository
   async getPayments() {
     return await this.repo.findAllPayments(); 
   }

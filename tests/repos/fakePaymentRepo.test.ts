@@ -9,7 +9,7 @@ describe('Task 3a: FakePaymentRepository', () => {
   });
 
   test('1. saveCustomer() stores a customer so findCustomerById() returns it', async () => {
-    const customer = { id: 'cus_1', name: 'brinte', email: 'brinte@example.com' };
+    const customer = { id: 'cus_1', name: 'brinte', email: 'brinte@gmail.com' };
     await repo.saveCustomer(customer);
     expect(await repo.findCustomerById('cus_1')).toEqual(customer);
   });
@@ -19,13 +19,13 @@ describe('Task 3a: FakePaymentRepository', () => {
   });
 
   test('3. findCustomerByEmail() returns the customer when email matches', async () => {
-    const customer = { id: 'cus_1', name: 'brinte', email: 'brinte@example.com' };
+    const customer = { id: 'cus_1', name: 'brinte', email: 'brinte@gmail.com' };
     await repo.saveCustomer(customer);
-    expect(await repo.findCustomerByEmail('brinte@example.com')).toEqual(customer);
+    expect(await repo.findCustomerByEmail('brinte@gmail.com')).toEqual(customer);
   });
 
   test('4. findCustomerByEmail() returns null when email does not match', async () => {
-    expect(await repo.findCustomerByEmail('wrong@example.com')).toBeNull();
+    expect(await repo.findCustomerByEmail('wrong@gmail.com')).toBeNull();
   });
 
   test('5. savePayment() stores a payment so findPaymentById() returns it', async () => {
@@ -53,7 +53,5 @@ describe('Task 3a: FakePaymentRepository', () => {
     await repo.saveCustomer({ id: 'cus_1', name: 'brinte', email: 'b@b.com' });
     repo.clear();
     expect(await repo.findCustomerById('cus_1')).toBeNull();
-
-    
   });
 });
